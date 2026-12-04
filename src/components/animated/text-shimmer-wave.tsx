@@ -38,8 +38,8 @@ function TextShimmerWave({
     <MotionComponent
       className={cn(
         "relative inline-block perspective-normal",
-        "[--base-color:var(--color-primary)] [--base-gradient-color:#fff]",
-        "dark:[--base-color:var(--color-primary)] dark:[--base-gradient-color:#fff]",
+        "[--base-color:hsl(var(--heroui-primary))] [--base-gradient-color:#fff]",
+        "dark:[--base-color:hsl(var(--heroui-primary))] dark:[--base-gradient-color:#fff]",
         className
       )}
     >
@@ -49,12 +49,16 @@ function TextShimmerWave({
         return (
           <motion.span
             key={i}
-            className={cn("inline-block whitespace-pre transform-3d")}
+            className={cn(
+              "inline-block whitespace-pre transform-3d bg-clip-text text-transparent",
+              "bg-[linear-gradient(90deg,var(--base-color),var(--base-gradient-color),var(--base-color))]",
+              "bg-[length:200%_100%]"
+            )}
             initial={{
               translateZ: 0,
               scale: 1,
               rotateY: 0,
-              color: "var(--base-color)",
+              backgroundPositionX: "0%",
             }}
             animate={{
               translateZ: [0, zDistance, 0],
@@ -62,7 +66,7 @@ function TextShimmerWave({
               translateY: [0, yDistance, 0],
               scale: [1, scaleDistance, 1],
               rotateY: [0, rotateYDistance, 0],
-              color: ["var(--base-color)", "var(--base-gradient-color)", "var(--base-color)"],
+              backgroundPositionX: ["0%", "100%", "0%"],
             }}
             transition={{
               duration: duration,

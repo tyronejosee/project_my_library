@@ -2,8 +2,10 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Button, Card, Image } from "@heroui/react";
+import { Button, Card } from "@heroui/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { PosterImage } from "@/components/common/poster-image";
 import { Media } from "@/types";
 
 type CarouselProps = {
@@ -77,7 +79,7 @@ function Carousel({ items }: CarouselProps) {
                   className="active:bg-neutral-800 transition-colors duration-1000 outline-none! shadow-none"
                 >
                   <figure className="relative border border-neutral-800 rounded-2xl overflow-hidden mx-auto">
-                    <Image
+                    <PosterImage
                       src={item.image || "/placeholder.svg"}
                       alt={item.folder_name}
                       title={item.folder_name}

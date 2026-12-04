@@ -1,10 +1,11 @@
 "use client";
 
-import { Button, Chip, Image } from "@heroui/react";
+import { Button, Chip } from "@heroui/react";
 import { RefreshCw, Star } from "lucide-react";
 import Link from "next/link";
 
 import { DefaultTransition } from "@/components/animated/default-transition";
+import { PosterImage } from "@/components/common/poster-image";
 import type { Media } from "@/types";
 
 type DailyRecommendationSectionProps = {
@@ -19,7 +20,7 @@ function DailyRecommendationSection({ media, onRefresh }: DailyRecommendationSec
       <DefaultTransition>
         <div className="max-w-3xl mx-auto flex flex-col md:flex-row py-10">
           <div className="relative flex justify-center items-center shrink-0 pt-4 md:pt-0 group">
-            <Image
+            <PosterImage
               isBlurred
               src={media.image}
               alt={`${media.folder_name} poster`}

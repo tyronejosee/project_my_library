@@ -1,8 +1,8 @@
 "use client";
 
-import { Image } from "@heroui/react";
 import { motion } from "motion/react";
 
+import { PosterImage } from "@/components/common/poster-image";
 import { useMorphingDialog } from "@/context/morphing-dialog-context";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,7 @@ export function MorphingDialogImage({
       layoutId={`dialog-img-${uniqueId}`}
       style={style}
     >
-      <Image
+      <PosterImage
         removeWrapper
         src={src}
         alt={alt}

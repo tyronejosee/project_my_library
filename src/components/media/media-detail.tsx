@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Chip, Image } from "@heroui/react";
+import { Button, Chip } from "@heroui/react";
 import {
   BadgeAlert,
   BadgeCheck,
@@ -13,6 +13,7 @@ import {
   Play,
 } from "lucide-react";
 
+import { PosterImage } from "@/components/common/poster-image";
 import { normalizeString } from "@/lib/utils";
 import type { Media } from "@/types";
 
@@ -32,7 +33,7 @@ function MediaDetail({ media }: MediaDetailProps) {
       ></div>
       <section className="relative w-screen sm:w-[70vw] lg:w-[40vw] xl:w-[30vw] p-4">
         <figure className="flex flex-col items-center gap-4 pb-4">
-          <Image
+          <PosterImage
             isBlurred
             src={media.image}
             alt={media.folder_name}

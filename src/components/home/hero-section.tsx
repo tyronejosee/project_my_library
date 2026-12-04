@@ -10,17 +10,19 @@ import { HERO_IMAGES } from "@/config/constants";
 
 function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [previousImageIndex, setPreviousImageIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % HERO_IMAGES.length);
+      setPreviousImageIndex(currentImageIndex);
+      setCurrentImageIndex((currentImageIndex + 1) % HERO_IMAGES.length);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [currentImageIndex]);
 
   return (
-    <section className="h-screen w-full">
+    <section className="h-[calc(100svh-4rem)] w-full">
       <figure className="absolute inset-0 top-0">
         <Noise
           patternSize={250}
@@ -29,28 +31,37 @@ function HeroSection() {
           patternRefreshInterval={2}
           patternAlpha={25}
         />
-        {HERO_IMAGES.map((image, index) => (
-          <div
-            key={index}
-            className="absolute inset-0 transition-opacity duration-1000 ease-in-out overflow-hidden"
-            style={{
-              opacity: index === currentImageIndex ? 1 : 0,
-              zIndex: index === currentImageIndex ? 10 : 0,
-            }}
-          >
-            <Image
-              isBlurred
-              src={image || "/home/hero-001.webp"}
-              alt={`Slide ${index + 1}`}
-              width={1920}
-              height={1080}
-              loading="eager"
-              radius="none"
-              shadow="none"
-              className="object-cover h-full w-full"
-            />
-          </div>
-        ))}
+        {HERO_IMAGES.map((image, index) => {
+          if (index !== currentImageIndex && index !== previousImageIndex) {
+            return null;
+          }
+
+          const isActive = index === currentImageIndex;
+
+          return (
+            <div
+              key={index}
+              className="absolute inset-0 transition-opacity duration-1000 ease-in-out overflow-hidden"
+              style={{
+                opacity: isActive ? 1 : 0,
+                zIndex: isActive ? 10 : 0,
+              }}
+            >
+              <Image
+                as="img"
+                isBlurred
+                src={image || "/home/hero-001.webp"}
+                alt={`Slide ${index + 1}`}
+                width={1920}
+                height={1080}
+                loading={isActive ? "eager" : "lazy"}
+                radius="none"
+                shadow="none"
+                className="object-cover h-full w-full"
+              />
+            </div>
+          );
+        })}
         <div className="absolute inset-0 bg-black z-10 opacity-25"></div>
       </figure>
       <div className="absolute top-0 z-30 flex h-full w-full items-center justify-center px-4 text-center">
@@ -77,7 +88,10 @@ function HeroSection() {
           <button
             key={index}
             aria-label={`Go to slide ${index + 1}`}
-            onClick={() => setCurrentImageIndex(index)}
+            onClick={() => {
+              setPreviousImageIndex(currentImageIndex);
+              setCurrentImageIndex(index);
+            }}
             className={`h-4 w-4 rounded-full transition-all duration-300 ${
               index === currentImageIndex ? "bg-primary w-8" : "bg-white/50 hover:bg-white/80"
             }`}
