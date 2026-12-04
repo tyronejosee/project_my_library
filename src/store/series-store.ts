@@ -1,18 +1,14 @@
-import { create } from "zustand";
 import { Media } from "@/types";
+import { create } from "zustand";
 
 interface SeriesState {
   series: Media[];
-  page: number;
-  setSeries: (series: Media[]) => void;
-  setPage: (page: number) => void;
+  appendSeries: (series: Media[]) => void;
   resetSeries: () => void;
 }
 
 export const useSeriesStore = create<SeriesState>((set) => ({
   series: [],
-  page: 1,
-  setSeries: (series) => set({ series }),
-  setPage: (page) => set({ page }),
-  resetSeries: () => set({ series: [], page: 1 }),
+  appendSeries: (series) => set((state) => ({ series: [...state.series, ...series] })),
+  resetSeries: () => set({ series: [] }),
 }));

@@ -13,7 +13,7 @@ export default async function GenrePage({ params }: GenrePageProps) {
   return (
     <main className="max-w-screen-2xl mx-auto text-center py-6 px-6">
       <Heading title="Películas" />
-      <LoadMovies data={data} isGenre />
+      <LoadMovies data={data} />
     </main>
   );
 }
